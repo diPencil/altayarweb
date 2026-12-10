@@ -8,6 +8,7 @@ use App\Models\Page;
 use App\Models\Employee as Agent;
 // use App\Models\Artwork;
 use App\Models\Category;
+use App\Models\ClientFeedback;
 use App\Models\Frontend;
 use App\Models\Language;
 // use App\Models\Collection as TravelCollection;
@@ -109,7 +110,7 @@ class SiteController extends Controller
     public function clientFeedback()
     {
         $pageTitle = 'Client Feedback';
-        $approvedFeedback = \App\Models\ClientFeedback::approved()->latest()->get();
+        $approvedFeedback = ClientFeedback::approved()->latest()->get();
         return view($this->activeTemplate . 'client_feedback', compact('pageTitle', 'approvedFeedback'));
     }
 

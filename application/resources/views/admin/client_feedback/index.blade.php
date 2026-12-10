@@ -1,5 +1,52 @@
 @extends('admin.layouts.app')
 @section('panel')
+<div class="row gy-4 mb-4">
+    <div class="col-sm-6 col-lg-4">
+        <a href="{{ route('admin.client-feedback.index') }}" class="feedback-stat-link" @if($activeStatus === 'all') aria-current="page" @endif>
+            <div class="card prod-p-card background-pattern-white bg--primary feedback-stat-card {{ $activeStatus === 'all' ? 'is-active' : '' }}">
+                <div class="card-body">
+                    <div class="row align-items-center m-b-0">
+                        <div class="col">
+                            <h6 class="m-b-5 text-white">@lang('Total Feedback')</h6>
+                            <h3 class="m-b-0 text-white">{{ number_format($stats['all']) }}</h3>
+                        </div>
+                        <div class="col-auto"><i class="dashboard-widget__icon las la-comments text-white"></i></div>
+                    </div>
+                </div>
+            </div>
+        </a>
+    </div>
+    <div class="col-sm-6 col-lg-4">
+        <a href="{{ route('admin.client-feedback.index', ['status' => 'approved']) }}" class="feedback-stat-link" @if($activeStatus === 'approved') aria-current="page" @endif>
+            <div class="card prod-p-card background-pattern-white bg--success feedback-stat-card {{ $activeStatus === 'approved' ? 'is-active' : '' }}">
+                <div class="card-body">
+                    <div class="row align-items-center m-b-0">
+                        <div class="col">
+                            <h6 class="m-b-5 text-white">@lang('Approved Feedback')</h6>
+                            <h3 class="m-b-0 text-white">{{ number_format($stats['approved']) }}</h3>
+                        </div>
+                        <div class="col-auto"><i class="dashboard-widget__icon las la-check-circle text-white"></i></div>
+                    </div>
+                </div>
+            </div>
+        </a>
+    </div>
+    <div class="col-sm-6 col-lg-4">
+        <a href="{{ route('admin.client-feedback.index', ['status' => 'pending']) }}" class="feedback-stat-link" @if($activeStatus === 'pending') aria-current="page" @endif>
+            <div class="card prod-p-card background-pattern-white bg--warning feedback-stat-card {{ $activeStatus === 'pending' ? 'is-active' : '' }}">
+                <div class="card-body">
+                    <div class="row align-items-center m-b-0">
+                        <div class="col">
+                            <h6 class="m-b-5 text-dark">@lang('Pending Feedback')</h6>
+                            <h3 class="m-b-0 text-dark">{{ number_format($stats['pending']) }}</h3>
+                        </div>
+                        <div class="col-auto"><i class="dashboard-widget__icon las la-clock text-dark"></i></div>
+                    </div>
+                </div>
+            </div>
+        </a>
+    </div>
+</div>
 <div class="row">
     <div class="col-lg-12">
         <div class="card">
@@ -183,6 +230,26 @@
 
 @push('style')
 <style>
+    .feedback-stat-link {
+        display: block;
+        color: inherit;
+    }
+
+    .feedback-stat-link:hover {
+        color: inherit;
+    }
+
+    .feedback-stat-card {
+        border: 2px solid transparent;
+        transition: border-color 180ms ease, transform 180ms ease;
+    }
+
+    .feedback-stat-link:hover .feedback-stat-card,
+    .feedback-stat-card.is-active {
+        border-color: rgba(15, 23, 42, 0.24);
+        transform: translateY(-2px);
+    }
+
     .feedbackCheckbox, .selectAll {
         width: 18px;
         height: 18px;

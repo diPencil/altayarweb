@@ -1772,5 +1772,13 @@
     "Top Up URL": "Top Up URL",
     "Top Up Wallet": "Top Up Wallet",
     "Enter an HTTPS URL or an internal path beginning with /.": "Enter an HTTPS URL or an internal path beginning with /.",
-    "The top up URL must be a secure HTTPS URL or an internal path beginning with /.": "The top up URL must be a secure HTTPS URL or an internal path beginning with /."
+    "The top up URL must be a secure HTTPS URL or an internal path beginning with /.": "The top up URL must be a secure HTTPS URL or an internal path beginning with /.",
+    "The image link must use HTTPS.": "The image link must use HTTPS.",
+    "Total Conversations": "Total Conversations",
+    "Open Conversations": "Open Conversations",
+    "Closed Conversations": "Closed Conversations",
+    "Unread Conversations": "Unread Conversations",
+    "Total Feedback": "Total Feedback",
+    "Approved Feedback": "Approved Feedback",
+    "Pending Feedback": "Pending Feedback"
 }

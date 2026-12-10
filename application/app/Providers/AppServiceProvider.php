@@ -14,6 +14,7 @@ use App\Models\Withdrawal;
 use App\Models\TourBooking;
 use App\Models\TourPackage;
 use App\Models\ChatConversation;
+use App\Models\ClientFeedback;
 use App\Models\SupportTicket;
 use App\Models\AdminNotification;
 use Illuminate\Pagination\Paginator;
@@ -50,6 +51,10 @@ class AppServiceProvider extends ServiceProvider
         $viewShare['emptyMessage'] = 'No data';
         $viewShare['rtl'] = is_rtl();
         view()->share($viewShare);
+
+        view()->composer($activeTemplate . 'sections.testimonial', function ($view) {
+            $view->with('approvedFeedback', ClientFeedback::approved()->latest()->get());
+        });
 
 
         view()->composer('admin.components.tabs.user', function ($view) {

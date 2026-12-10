@@ -9,12 +9,36 @@ use Illuminate\Http\Request;
 
 class ClientFeedbackController extends Controller
 {
-    public function index()
+    public function index(Request $request)
     {
         $pageTitle = 'Client Feedback';
-        $feedback = ClientFeedback::orderBy('is_approved')->latest()->paginate(20);
+        $activeStatus = (string) $request->get('status', 'all');
 
-        return view('admin.client_feedback.index', compact('pageTitle', 'feedback'));
+        if (!in_array($activeStatus, ['all', 'approved', 'pending'], true)) {
+            $activeStatus = 'all';
+        }
+
+        $summary = ClientFeedback::query()
+            ->selectRaw('COUNT(*) as total')
+            ->selectRaw('COALESCE(SUM(CASE WHEN is_approved = 1 THEN 1 ELSE 0 END), 0) as approved_count')
+            ->selectRaw('COALESCE(SUM(CASE WHEN is_approved = 0 THEN 1 ELSE 0 END), 0) as pending_count')
+            ->first();
+
+        $stats = [
+            'all' => (int) $summary->total,
+            'approved' => (int) $summary->approved_count,
+            'pending' => (int) $summary->pending_count,
+        ];
+
+        $feedback = ClientFeedback::query()
+            ->when($activeStatus === 'approved', fn ($query) => $query->approved())
+            ->when($activeStatus === 'pending', fn ($query) => $query->where('is_approved', false))
+            ->orderBy('is_approved')
+            ->latest()
+            ->paginate(20)
+            ->withQueryString();
+
+        return view('admin.client_feedback.index', compact('pageTitle', 'feedback', 'stats', 'activeStatus'));
     }
 
     public function edit($id)

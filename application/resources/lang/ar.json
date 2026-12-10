@@ -3346,5 +3346,13 @@
     "Top Up URL": "رابط شحن المحفظة",
     "Top Up Wallet": "شحن المحفظة",
     "Enter an HTTPS URL or an internal path beginning with /.": "أدخل رابط HTTPS أو مسارًا داخليًا يبدأ بـ /.",
-    "The top up URL must be a secure HTTPS URL or an internal path beginning with /.": "يجب أن يكون رابط الشحن رابط HTTPS آمنًا أو مسارًا داخليًا يبدأ بـ /."
+    "The top up URL must be a secure HTTPS URL or an internal path beginning with /.": "يجب أن يكون رابط الشحن رابط HTTPS آمنًا أو مسارًا داخليًا يبدأ بـ /.",
+    "The image link must use HTTPS.": "يجب أن يستخدم رابط الصورة اتصال HTTPS الآمن.",
+    "Total Conversations": "إجمالي المحادثات",
+    "Open Conversations": "المحادثات المفتوحة",
+    "Closed Conversations": "المحادثات المغلقة",
+    "Unread Conversations": "المحادثات غير المقروءة",
+    "Total Feedback": "إجمالي التقييمات",
+    "Approved Feedback": "التقييمات المعتمدة",
+    "Pending Feedback": "التقييمات قيد المراجعة"
 }
