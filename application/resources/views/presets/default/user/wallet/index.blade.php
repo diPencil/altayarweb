@@ -30,6 +30,19 @@
             </div>
             <hr>
             <div class="d-flex flex-column gap-2">
+                @php
+                    $walletTopupUrl = trim((string) ($general->wallet_topup_url ?? ''));
+                    $isExternalTopupUrl = filter_var($walletTopupUrl, FILTER_VALIDATE_URL)
+                        && strtolower((string) parse_url($walletTopupUrl, PHP_URL_SCHEME)) === 'https';
+                    $isInternalTopupUrl = preg_match('#^/(?!/)[^\s]*$#', $walletTopupUrl);
+                @endphp
+                @if(($general->wallet_topup_enabled ?? false) && ($isExternalTopupUrl || $isInternalTopupUrl))
+                    <a href="{{ $isExternalTopupUrl ? $walletTopupUrl : url($walletTopupUrl) }}"
+                        class="btn btn--base w-100"
+                        @if($isExternalTopupUrl) target="_blank" rel="noopener noreferrer" @endif>
+                        <i class="las la-plus-circle"></i> @lang('Top Up Wallet')
+                    </a>
+                @endif
                 <button type="button" class="btn btn--base w-100 openModal" data-type="use">
                     <i class="las la-hand-holding-usd"></i> @lang('Use Funds')
                 </button>

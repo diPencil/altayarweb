@@ -50,6 +50,35 @@
                                             value="{{ $general->map_api_key }}" />
                                 </div>
                             </div>
+
+                            <div class="row mb-3 mt-4">
+                                <h4>@lang('Wallet Top Up')</h4>
+                            </div>
+
+                            <div class="row mb-3">
+                                <div class="col-md-3 col-xs-4 d-flex align-items-center">
+                                    <label>@lang('Show Top Up Button')</label>
+                                </div>
+                                <div class="col-md-9 col-xs-12">
+                                    <label class="switch m-0">
+                                        <input type="checkbox" class="toggle-switch" name="wallet_topup_enabled"
+                                            @checked(old('wallet_topup_enabled', $general->wallet_topup_enabled ?? false))>
+                                        <span class="slider round"></span>
+                                    </label>
+                                </div>
+                            </div>
+
+                            <div class="row mb-5">
+                                <div class="col-md-3 col-xs-4 d-flex align-items-center">
+                                    <label>@lang('Top Up URL')</label>
+                                </div>
+                                <div class="col-md-9 col-xs-12">
+                                    <input type="text" class="form-control" name="wallet_topup_url"
+                                        value="{{ old('wallet_topup_url', $general->wallet_topup_url ?? '') }}"
+                                        placeholder="https://example.com/payment">
+                                    <small class="text-muted">@lang('Enter an HTTPS URL or an internal path beginning with /.')</small>
+                                </div>
+                            </div>
                         </div>
                         <div class="col-md-6">
                             <div class="row mb-2">

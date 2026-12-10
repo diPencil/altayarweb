@@ -3340,5 +3340,11 @@
     "Debit (Deduct)": "خصم",
     "All Sources": "جميع المصادر",
     "Reference ID / Booking ID (Optional)": "الرقم المرجعي / رقم الحجز (اختياري)",
-    "Reason / Remark": "السبب / ملاحظة"
+    "Reason / Remark": "السبب / ملاحظة",
+    "Wallet Top Up": "شحن المحفظة",
+    "Show Top Up Button": "إظهار زر شحن المحفظة",
+    "Top Up URL": "رابط شحن المحفظة",
+    "Top Up Wallet": "شحن المحفظة",
+    "Enter an HTTPS URL or an internal path beginning with /.": "أدخل رابط HTTPS أو مسارًا داخليًا يبدأ بـ /.",
+    "The top up URL must be a secure HTTPS URL or an internal path beginning with /.": "يجب أن يكون رابط الشحن رابط HTTPS آمنًا أو مسارًا داخليًا يبدأ بـ /."
 }

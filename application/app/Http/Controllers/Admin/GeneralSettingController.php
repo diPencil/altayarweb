@@ -28,6 +28,24 @@ class GeneralSettingController extends Controller
             'base_color' => 'nullable', 'regex:/^[a-f0-9]{6}$/i',
             'secondary_color' => 'nullable', 'regex:/^[a-f0-9]{6}$/i',
             'timezone' => 'required|integer',
+            'wallet_topup_url' => [
+                'nullable',
+                'string',
+                'max:2048',
+                function ($attribute, $value, $fail) use ($request) {
+                    if (!$request->boolean('wallet_topup_enabled') && blank($value)) {
+                        return;
+                    }
+
+                    $isInternalPath = is_string($value) && preg_match('#^/(?!/)[^\s]*$#', $value);
+                    $isSecureUrl = filter_var($value, FILTER_VALIDATE_URL)
+                        && strtolower((string) parse_url($value, PHP_URL_SCHEME)) === 'https';
+
+                    if (!$isInternalPath && !$isSecureUrl) {
+                        $fail(__('The top up URL must be a secure HTTPS URL or an internal path beginning with /.'));
+                    }
+                },
+            ],
         ]);
 
         $general = GeneralSetting::first();
@@ -47,6 +65,8 @@ class GeneralSettingController extends Controller
         $general->registration = $request->registration ? 1 : 0;
         $general->agree = $request->agree ? 1 : 0;
         $general->map_api_key = $request->map_api_key;
+        $general->wallet_topup_enabled = $request->boolean('wallet_topup_enabled');
+        $general->wallet_topup_url = trim((string) $request->wallet_topup_url) ?: null;
         $general->save();
 
         $timezones = timezone_identifiers_list();

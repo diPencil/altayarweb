@@ -6,7 +6,14 @@ use Illuminate\Database\Eloquent\Model;
 
 class GeneralSetting extends Model
 {
-    protected $casts = ['mail_config' => 'object','sms_config' => 'object','global_shortcodes' => 'object','socialite_credentials' => 'object','agent_socialite_credentials' => 'object'];
+    protected $casts = [
+        'mail_config' => 'object',
+        'sms_config' => 'object',
+        'global_shortcodes' => 'object',
+        'socialite_credentials' => 'object',
+        'agent_socialite_credentials' => 'object',
+        'wallet_topup_enabled' => 'boolean',
+    ];
 
     public function scopeSiteName($query, $pageTitle)
     {

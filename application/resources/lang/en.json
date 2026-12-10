@@ -1766,5 +1766,11 @@
     "Debit (Deduct)": "Debit (Deduct)",
     "All Sources": "All Sources",
     "Reference ID / Booking ID (Optional)": "Reference ID / Booking ID (Optional)",
-    "Reason / Remark": "Reason / Remark"
+    "Reason / Remark": "Reason / Remark",
+    "Wallet Top Up": "Wallet Top Up",
+    "Show Top Up Button": "Show Top Up Button",
+    "Top Up URL": "Top Up URL",
+    "Top Up Wallet": "Top Up Wallet",
+    "Enter an HTTPS URL or an internal path beginning with /.": "Enter an HTTPS URL or an internal path beginning with /.",
+    "The top up URL must be a secure HTTPS URL or an internal path beginning with /.": "The top up URL must be a secure HTTPS URL or an internal path beginning with /."
 }
