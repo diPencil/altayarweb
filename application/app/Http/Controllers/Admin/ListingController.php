@@ -3,13 +3,11 @@
 namespace App\Http\Controllers\Admin;
 
 use App\Http\Controllers\Controller;
+use App\Http\Requests\ListingRequest;
 use App\Models\Listing;
 use App\Models\ListingType;
-use App\Rules\FileTypeValidate;
-use App\Support\CurrencyCatalog;
 use Illuminate\Http\Request;
 use Illuminate\Support\Str;
-use Illuminate\Validation\Rule;
 
 class ListingController extends Controller
 {
@@ -43,40 +41,8 @@ class ListingController extends Controller
         return view('admin.listing.create', compact('pageTitle', 'listingTypes'));
     }
 
-    public function store(Request $request)
+    public function store(ListingRequest $request)
     {
-        $request->validate([
-            'title' => 'required|string|max:255',
-            'title_ar' => 'nullable|string|max:255',
-            'listing_type_id' => 'required|exists:listing_types,id,status,1',
-            'summary' => 'nullable|string|max:255',
-            'summary_ar' => 'nullable|string|max:255',
-            'description' => 'nullable|string',
-            'description_ar' => 'nullable|string',
-            'city' => 'nullable|string|max:120',
-            'country' => 'nullable|string|max:120',
-            'address' => 'nullable|string|max:255',
-            'start_date' => 'required|date',
-            'end_date' => 'required|date|after_or_equal:start_date',
-            'available_times' => 'nullable|string',
-            'facilities' => 'nullable|string',
-            'facilities_ar' => 'nullable|string',
-            'includes' => 'nullable|string',
-            'includes_ar' => 'nullable|string',
-            'excludes' => 'nullable|string',
-            'excludes_ar' => 'nullable|string',
-            'price' => 'nullable|numeric|min:0',
-            'currency' => ['required', Rule::in(CurrencyCatalog::codes())],
-            'discount' => 'nullable|numeric|min:0',
-            'offer_type' => 'nullable|in:stay_pay,day_bundle,custom',
-            'offer_first_value' => 'nullable|integer|min:1',
-            'offer_second_value' => 'nullable|integer|min:1',
-            'offer_text' => 'nullable|string|max:255',
-            'status' => 'nullable|in:0,1',
-            'image' => ['nullable', 'image', new FileTypeValidate(['jpg', 'jpeg', 'png', 'webp'])],
-            'image_url' => 'nullable|url',
-        ]);
-
         $listingType = ListingType::findOrFail($request->listing_type_id);
         $listing = new Listing();
         $listing->title = $request->title;
@@ -136,40 +102,8 @@ class ListingController extends Controller
         return view('admin.listing.edit', compact('pageTitle', 'listing', 'listingTypes'));
     }
 
-    public function update(Request $request, $id)
+    public function update(ListingRequest $request, $id)
     {
-        $request->validate([
-            'title' => 'required|string|max:255',
-            'title_ar' => 'nullable|string|max:255',
-            'listing_type_id' => 'required|exists:listing_types,id,status,1',
-            'summary' => 'nullable|string|max:255',
-            'summary_ar' => 'nullable|string|max:255',
-            'description' => 'nullable|string',
-            'description_ar' => 'nullable|string',
-            'city' => 'nullable|string|max:120',
-            'country' => 'nullable|string|max:120',
-            'address' => 'nullable|string|max:255',
-            'start_date' => 'required|date',
-            'end_date' => 'required|date|after_or_equal:start_date',
-            'available_times' => 'nullable|string',
-            'facilities' => 'nullable|string',
-            'facilities_ar' => 'nullable|string',
-            'includes' => 'nullable|string',
-            'includes_ar' => 'nullable|string',
-            'excludes' => 'nullable|string',
-            'excludes_ar' => 'nullable|string',
-            'price' => 'nullable|numeric|min:0',
-            'currency' => ['required', Rule::in(CurrencyCatalog::codes())],
-            'discount' => 'nullable|numeric|min:0',
-            'offer_type' => 'nullable|in:stay_pay,day_bundle,custom',
-            'offer_first_value' => 'nullable|integer|min:1',
-            'offer_second_value' => 'nullable|integer|min:1',
-            'offer_text' => 'nullable|string|max:255',
-            'status' => 'nullable|in:0,1',
-            'image' => ['nullable', 'image', new FileTypeValidate(['jpg', 'jpeg', 'png', 'webp'])],
-            'image_url' => 'nullable|url',
-        ]);
-
         $listingType = ListingType::findOrFail($request->listing_type_id);
         $listing = Listing::findOrFail($id);
         $listing->title = $request->title;
