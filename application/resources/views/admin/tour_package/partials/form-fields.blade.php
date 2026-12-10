@@ -251,7 +251,7 @@
                     <label class="mb-2 form--label">@lang('Currency')</label>
                     <select name="currency" class="form-control">
                         @php $currencyValue = $field('currency', data_get($package, 'currency', gs()->cur_text)); @endphp
-                        @foreach (['EGP', 'SAR', 'USD', 'EUR'] as $currency)
+                        @foreach (\App\Support\CurrencyCatalog::codes() as $currency)
                             <option value="{{ $currency }}" @selected($currencyValue === $currency)>{{ $currency }}</option>
                         @endforeach
                     </select>

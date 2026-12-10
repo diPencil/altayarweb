@@ -2,6 +2,7 @@
 
 namespace App\Models;
 
+use App\Support\CurrencyCatalog;
 use Illuminate\Database\Eloquent\Factories\HasFactory;
 use Illuminate\Database\Eloquent\Model;
 
@@ -9,12 +10,7 @@ class Invoice extends Model
 {
     use HasFactory;
 
-    public const CURRENCIES = [
-        'USD' => '$',
-        'SAR' => 'SAR',
-        'EGP' => 'EGP',
-        'EUR' => '€',
-    ];
+    public const CURRENCIES = CurrencyCatalog::SYMBOLS;
 
     protected $guarded = ['id'];
 

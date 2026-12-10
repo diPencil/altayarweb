@@ -6,8 +6,10 @@ use App\Http\Controllers\Controller;
 use App\Models\Listing;
 use App\Models\ListingType;
 use App\Rules\FileTypeValidate;
+use App\Support\CurrencyCatalog;
 use Illuminate\Http\Request;
 use Illuminate\Support\Str;
+use Illuminate\Validation\Rule;
 
 class ListingController extends Controller
 {
@@ -64,7 +66,7 @@ class ListingController extends Controller
             'excludes' => 'nullable|string',
             'excludes_ar' => 'nullable|string',
             'price' => 'nullable|numeric|min:0',
-            'currency' => 'required|in:EGP,SAR,USD,EUR',
+            'currency' => ['required', Rule::in(CurrencyCatalog::codes())],
             'discount' => 'nullable|numeric|min:0',
             'offer_type' => 'nullable|in:stay_pay,day_bundle,custom',
             'offer_first_value' => 'nullable|integer|min:1',
@@ -157,7 +159,7 @@ class ListingController extends Controller
             'excludes' => 'nullable|string',
             'excludes_ar' => 'nullable|string',
             'price' => 'nullable|numeric|min:0',
-            'currency' => 'required|in:EGP,SAR,USD,EUR',
+            'currency' => ['required', Rule::in(CurrencyCatalog::codes())],
             'discount' => 'nullable|numeric|min:0',
             'offer_type' => 'nullable|in:stay_pay,day_bundle,custom',
             'offer_first_value' => 'nullable|integer|min:1',

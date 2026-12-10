@@ -7,6 +7,7 @@ use App\Models\ListingFavorite;
 use App\Models\ListingRating;
 use App\Models\Listing;
 use App\Models\ListingType;
+use App\Support\CurrencyCatalog;
 use Illuminate\Database\Eloquent\Builder;
 use Illuminate\Http\JsonResponse;
 use Illuminate\Http\Request;
@@ -351,9 +352,7 @@ class OffersController extends Controller
     private function applyCurrencyFilter(Builder $query, string $currency): Builder
     {
         $currency = strtoupper(trim($currency));
-        $allowedCurrencies = ['EGP', 'SAR', 'USD', 'EUR'];
-
-        if (! in_array($currency, $allowedCurrencies, true)) {
+        if (! CurrencyCatalog::supports($currency)) {
             return $query;
         }
 

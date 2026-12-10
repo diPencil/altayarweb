@@ -219,10 +219,9 @@
                                 <div class="col-lg-4">
                                     <label class="form-label listing-form__label">@lang('Currency')</label>
                                     <select name="currency" class="form-control" required>
-                                        <option value="USD" @selected(old('currency', optional($listing)->currency ?? 'USD') === 'USD')>USD</option>
-                                        <option value="SAR" @selected(old('currency', optional($listing)->currency) === 'SAR')>SAR</option>
-                                        <option value="EGP" @selected(old('currency', optional($listing)->currency) === 'EGP')>EGP</option>
-                                        <option value="EUR" @selected(old('currency', optional($listing)->currency) === 'EUR')>EUR</option>
+                                        @foreach (\App\Support\CurrencyCatalog::codes() as $currency)
+                                            <option value="{{ $currency }}" @selected(old('currency', optional($listing)->currency ?? 'USD') === $currency)>{{ $currency }}</option>
+                                        @endforeach
                                     </select>
                                 </div>
                                 <div class="col-lg-4">

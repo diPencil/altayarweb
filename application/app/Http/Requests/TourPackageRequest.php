@@ -3,7 +3,9 @@
 namespace App\Http\Requests;
 
 use App\Rules\FileTypeValidate;
+use App\Support\CurrencyCatalog;
 use Illuminate\Foundation\Http\FormRequest;
+use Illuminate\Validation\Rule;
 
 class TourPackageRequest extends FormRequest
 {
@@ -45,7 +47,7 @@ class TourPackageRequest extends FormRequest
             'day_nights' => $isUpdate ? 'sometimes|required|string' : 'required|string',
             'price' => $isUpdate ? 'sometimes|required|numeric|min:0|regex:/^\d+(\.\d{1,2})?$/' : 'required|numeric|min:0|regex:/^\d+(\.\d{1,2})?$/',
             'discount' => 'nullable|numeric|min:0|regex:/^\d+(\.\d{1,2})?$/',
-            'currency' => 'nullable|in:EGP,SAR,USD,EUR',
+            'currency' => ['nullable', Rule::in(CurrencyCatalog::codes())],
             'price_from' => 'nullable|numeric|min:0',
             'price_to' => 'nullable|numeric|min:0',
             'price_note' => 'nullable|string|max:255',

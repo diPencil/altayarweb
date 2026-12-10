@@ -4,6 +4,7 @@ namespace App\Http\Controllers\Api\Mobile;
 
 use App\Http\Controllers\Controller;
 use App\Models\GeneralSetting;
+use App\Support\CurrencyCatalog;
 use Illuminate\Support\Facades\DB;
 use Illuminate\Http\JsonResponse;
 
@@ -107,7 +108,7 @@ class SettingsController extends Controller
             'default_language' => 'en',
             'supported_languages' => ['en', 'ar'],
             'default_currency' => $gs->cur_text ?? 'USD',
-            'supported_currencies' => [$gs->cur_text ?? 'USD'],
+            'supported_currencies' => CurrencyCatalog::codes(),
             'support_phone' => $contactData['contact_number_en'] ?? '+966 57 473 4062',
             'support_email' => $contactData['email_address_en'] ?? 'info@altayarvip.com',
             'whatsapp_number' => preg_replace('/[^0-9]/', '', $contactData['contact_number_en'] ?? '+966 57 473 4062'),

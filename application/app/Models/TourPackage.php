@@ -119,6 +119,7 @@ class TourPackage extends Model
             'EGP' => 'E£',
             'SAR' => 'SR',
             'EUR' => '€',
+            'AED' => 'AED ',
             default => '$',
         };
     }
