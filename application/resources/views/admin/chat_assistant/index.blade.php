@@ -11,7 +11,97 @@
             background: #ef4444;
             color: #fff !important;
         }
+
+        .chat-stat-link {
+            display: block;
+            color: inherit;
+        }
+
+        .chat-stat-link:hover {
+            color: inherit;
+        }
+
+        .chat-stat-card {
+            border: 2px solid transparent;
+            transition: border-color 180ms ease, transform 180ms ease;
+        }
+
+        .chat-stat-link:hover .chat-stat-card,
+        .chat-stat-card.is-active {
+            border-color: rgba(15, 23, 42, 0.24);
+            transform: translateY(-2px);
+        }
     </style>
+<div class="row gy-4 mb-4">
+    <div class="col-sm-6 col-xl-3">
+        <a href="{{ route('admin.chat-assistant.index') }}" class="chat-stat-link" @if($activeStatus === 'all') aria-current="page" @endif>
+            <div class="card prod-p-card background-pattern-white bg--primary chat-stat-card {{ $activeStatus === 'all' ? 'is-active' : '' }}">
+                <div class="card-body">
+                    <div class="row align-items-center m-b-0">
+                        <div class="col">
+                            <h6 class="m-b-5 text-white">@lang('Total Conversations')</h6>
+                            <h3 class="m-b-0 text-white">{{ number_format($stats['all']) }}</h3>
+                        </div>
+                        <div class="col-auto">
+                            <i class="dashboard-widget__icon las la-comments text-white"></i>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </a>
+    </div>
+    <div class="col-sm-6 col-xl-3">
+        <a href="{{ route('admin.chat-assistant.index', ['status' => 'open']) }}" class="chat-stat-link" @if($activeStatus === 'open') aria-current="page" @endif>
+            <div class="card prod-p-card background-pattern-white bg--success chat-stat-card {{ $activeStatus === 'open' ? 'is-active' : '' }}">
+                <div class="card-body">
+                    <div class="row align-items-center m-b-0">
+                        <div class="col">
+                            <h6 class="m-b-5 text-white">@lang('Open Conversations')</h6>
+                            <h3 class="m-b-0 text-white">{{ number_format($stats['open']) }}</h3>
+                        </div>
+                        <div class="col-auto">
+                            <i class="dashboard-widget__icon las la-comment-dots text-white"></i>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </a>
+    </div>
+    <div class="col-sm-6 col-xl-3">
+        <a href="{{ route('admin.chat-assistant.index', ['status' => 'closed']) }}" class="chat-stat-link" @if($activeStatus === 'closed') aria-current="page" @endif>
+            <div class="card prod-p-card background-pattern-white bg--danger chat-stat-card {{ $activeStatus === 'closed' ? 'is-active' : '' }}">
+                <div class="card-body">
+                    <div class="row align-items-center m-b-0">
+                        <div class="col">
+                            <h6 class="m-b-5 text-white">@lang('Closed Conversations')</h6>
+                            <h3 class="m-b-0 text-white">{{ number_format($stats['closed']) }}</h3>
+                        </div>
+                        <div class="col-auto">
+                            <i class="dashboard-widget__icon las la-check-circle text-white"></i>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </a>
+    </div>
+    <div class="col-sm-6 col-xl-3">
+        <a href="{{ route('admin.chat-assistant.index', ['status' => 'unread']) }}" class="chat-stat-link" @if($activeStatus === 'unread') aria-current="page" @endif>
+            <div class="card prod-p-card background-pattern-white bg--warning chat-stat-card {{ $activeStatus === 'unread' ? 'is-active' : '' }}">
+                <div class="card-body">
+                    <div class="row align-items-center m-b-0">
+                        <div class="col">
+                            <h6 class="m-b-5 text-dark">@lang('Unread Conversations')</h6>
+                            <h3 class="m-b-0 text-dark">{{ number_format($stats['unread']) }}</h3>
+                        </div>
+                        <div class="col-auto">
+                            <i class="dashboard-widget__icon las la-envelope text-dark"></i>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </a>
+    </div>
+</div>
 <div class="row">
     <div class="col-lg-12">
         <div class="card b-radius--10">

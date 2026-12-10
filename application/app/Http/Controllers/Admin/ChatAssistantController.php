@@ -23,13 +23,37 @@ class ChatAssistantController extends Controller
     public function index(Request $request)
     {
         $pageTitle = __('Live Chat');
+        $activeStatus = (string) $request->get('status', 'all');
+
+        if (!in_array($activeStatus, ['all', 'open', 'closed', 'unread'], true)) {
+            $activeStatus = 'all';
+        }
+
+        $summary = ChatConversation::query()
+            ->selectRaw('COUNT(*) as total')
+            ->selectRaw("COALESCE(SUM(CASE WHEN status IN ('open', 'human_requested') THEN 1 ELSE 0 END), 0) as open_count")
+            ->selectRaw("COALESCE(SUM(CASE WHEN status = 'closed' THEN 1 ELSE 0 END), 0) as closed_count")
+            ->selectRaw('COALESCE(SUM(CASE WHEN unread_admin_count > 0 THEN 1 ELSE 0 END), 0) as unread_count')
+            ->first();
+
+        $stats = [
+            'all' => (int) $summary->total,
+            'open' => (int) $summary->open_count,
+            'closed' => (int) $summary->closed_count,
+            'unread' => (int) $summary->unread_count,
+        ];
+
         $items = ChatConversation::query()
             ->with(['user', 'latestMessage'])
+            ->when($activeStatus === 'open', fn ($query) => $query->open())
+            ->when($activeStatus === 'closed', fn ($query) => $query->closed())
+            ->when($activeStatus === 'unread', fn ($query) => $query->where('unread_admin_count', '>', 0))
             ->orderByDesc('last_message_at')
             ->orderByDesc('id')
-            ->paginate(getPaginate());
+            ->paginate(getPaginate())
+            ->withQueryString();
 
-        return view('admin.chat_assistant.index', compact('pageTitle', 'items'));
+        return view('admin.chat_assistant.index', compact('pageTitle', 'items', 'stats', 'activeStatus'));
     }
 
     public function conversations(Request $request)
