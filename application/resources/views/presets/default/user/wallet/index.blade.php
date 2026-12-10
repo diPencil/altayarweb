@@ -38,7 +38,7 @@
                 @endphp
                 @if(($general->wallet_topup_enabled ?? false) && ($isExternalTopupUrl || $isInternalTopupUrl))
                     <a href="{{ $isExternalTopupUrl ? $walletTopupUrl : url($walletTopupUrl) }}"
-                        class="btn btn--success w-100"
+                        class="btn btn--success wallet-topup-btn w-100"
                         @if($isExternalTopupUrl) target="_blank" rel="noopener noreferrer" @endif>
                         <i class="las la-plus-circle"></i> @lang('Top Up Wallet')
                     </a>
@@ -151,6 +151,13 @@
         font-weight: 700;
         text-align: end;
         overflow-wrap: anywhere;
+    }
+
+    .wallet-topup-btn,
+    .wallet-topup-btn:hover,
+    .wallet-topup-btn:focus,
+    .wallet-topup-btn:active {
+        color: #fff !important;
     }
 </style>
 @endpush
