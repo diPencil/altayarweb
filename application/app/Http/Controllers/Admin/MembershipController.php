@@ -158,19 +158,54 @@ class MembershipController extends Controller
     public function subscriptions(Request $request)
     {
         $pageTitle = __('Membership Subscriptions');
-        $subscriptions = UserMembership::with(['user', 'plan'])->orderByDesc('id');
+        $activeStatus = (string) $request->get('status', 'all');
+        $search = trim((string) $request->get('search'));
 
-        if ($request->search) {
-            $search = $request->search;
-            $subscriptions = $subscriptions->whereHas('user', function ($query) use ($search) {
-                $query->where('username', 'like', "%{$search}%")->orWhere('email', 'like', "%{$search}%");
-            })->orWhereHas('plan', function ($query) use ($search) {
-                $query->where('name', 'like', "%{$search}%")->orWhere('name_ar', 'like', "%{$search}%");
-            });
+        if (!in_array($activeStatus, ['all', 'active', 'pending', 'expired'], true)) {
+            $activeStatus = 'all';
         }
 
-        $subscriptions = $subscriptions->paginate(getPaginate());
-        return view('admin.membership.subscriptions.index', compact('pageTitle', 'subscriptions'));
+        $summary = UserMembership::query()
+            ->selectRaw('COUNT(*) as total')
+            ->selectRaw('COALESCE(SUM(CASE WHEN status = 1 THEN 1 ELSE 0 END), 0) as active_count')
+            ->selectRaw('COALESCE(SUM(CASE WHEN status = 0 THEN 1 ELSE 0 END), 0) as pending_count')
+            ->selectRaw('COALESCE(SUM(CASE WHEN status = 2 THEN 1 ELSE 0 END), 0) as expired_count')
+            ->first();
+
+        $stats = [
+            'all' => (int) $summary->total,
+            'active' => (int) $summary->active_count,
+            'pending' => (int) $summary->pending_count,
+            'expired' => (int) $summary->expired_count,
+        ];
+
+        $statusValues = ['active' => 1, 'pending' => 0, 'expired' => 2];
+        $memberUserId = preg_match('/^ALT0*(\d+)$/i', $search, $memberCodeMatch)
+            ? (int) $memberCodeMatch[1]
+            : null;
+
+        $subscriptions = UserMembership::with(['user', 'plan'])
+            ->when(isset($statusValues[$activeStatus]), fn ($query) => $query->where('status', $statusValues[$activeStatus]))
+            ->when($search !== '', function ($query) use ($search, $memberUserId) {
+                $query->where(function ($searchQuery) use ($search, $memberUserId) {
+                    $searchQuery->where('member_code', 'like', "%{$search}%")
+                        ->when($memberUserId, fn ($memberQuery) => $memberQuery->orWhere('user_id', $memberUserId))
+                        ->orWhereHas('user', function ($userQuery) use ($search) {
+                            $userQuery->where('username', 'like', "%{$search}%")
+                                ->orWhere('email', 'like', "%{$search}%")
+                                ->orWhere('firstname', 'like', "%{$search}%")
+                                ->orWhere('lastname', 'like', "%{$search}%");
+                        })->orWhereHas('plan', function ($planQuery) use ($search) {
+                            $planQuery->where('name', 'like', "%{$search}%")
+                                ->orWhere('name_ar', 'like', "%{$search}%");
+                        });
+                });
+            })
+            ->orderByDesc('id')
+            ->paginate(getPaginate())
+            ->withQueryString();
+
+        return view('admin.membership.subscriptions.index', compact('pageTitle', 'subscriptions', 'stats', 'activeStatus', 'search'));
     }
 
     public function editSubscription($id)

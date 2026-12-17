@@ -1780,5 +1780,11 @@
     "Unread Conversations": "Unread Conversations",
     "Total Feedback": "Total Feedback",
     "Approved Feedback": "Approved Feedback",
-    "Pending Feedback": "Pending Feedback"
+    "Pending Feedback": "Pending Feedback",
+    "Total Subscriptions": "Total Subscriptions",
+    "Active Subscriptions": "Active Subscriptions",
+    "Pending Subscriptions": "Pending Subscriptions",
+    "Expired Subscriptions": "Expired Subscriptions",
+    "Search Subscriptions": "Search Subscriptions",
+    "Search by customer, email, member code, or plan": "Search by customer, email, member code, or plan"
 }

@@ -3354,5 +3354,11 @@
     "Unread Conversations": "المحادثات غير المقروءة",
     "Total Feedback": "إجمالي التقييمات",
     "Approved Feedback": "التقييمات المعتمدة",
-    "Pending Feedback": "التقييمات قيد المراجعة"
+    "Pending Feedback": "التقييمات قيد المراجعة",
+    "Total Subscriptions": "إجمالي الاشتراكات",
+    "Active Subscriptions": "الاشتراكات النشطة",
+    "Pending Subscriptions": "الاشتراكات قيد المراجعة",
+    "Expired Subscriptions": "الاشتراكات المنتهية",
+    "Search Subscriptions": "البحث في الاشتراكات",
+    "Search by customer, email, member code, or plan": "ابحث بالعميل أو البريد أو كود العضوية أو الخطة"
 }
