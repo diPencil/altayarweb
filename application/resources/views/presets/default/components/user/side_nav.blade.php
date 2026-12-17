@@ -22,9 +22,6 @@
             <div class="sidebar-submenu {{ isActiveRoute('user.deposit') || isActiveRoute('user.transactions') || isActiveRoute('user.deposit.history') || isActiveRoute('user.invoice.list') ? 'd-block' : '' }}">
                 <ul class="sidebar-submenu-list">
                     <li class="sidebar-submenu-list__item">
-                        <a href="{{ route('user.deposit') }}" class="sidebar-submenu-list__link {{ Route::is('user.deposit') ? 'active' : '' }}">@lang('E-Payment')</a>
-                    </li>
-                    <li class="sidebar-submenu-list__item">
                         <a href="{{route('user.transactions')}}" class="sidebar-submenu-list__link {{ Route::is('user.transactions') ? 'active' : '' }}">@lang('Transactions')</a>
                     </li>
                     <li class="sidebar-submenu-list__item">
